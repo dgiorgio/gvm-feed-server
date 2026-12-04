@@ -10,9 +10,12 @@ services:
       - "873:873"
     volumes:
       - "data:/data"
-      - "log:/var/log"
       - "/etc/localtime:/etc/localtime:ro"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
 
 volumes:
   data:
-  log:

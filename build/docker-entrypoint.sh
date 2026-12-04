@@ -8,8 +8,6 @@ set -e
 echo "${CRON} /usr/local/bin/sync.sh > /proc/1/fd/1 2>&1" | crontab -
 crond
 
-rm -f /var/run/rsyncd.pid
-
 # Com uma sincronização completa no volume, o servidor rsync sobe na hora e a
 # sincronização roda em segundo plano. Sem ela, sincroniza antes de servir:
 # servir feeds incompletos faz clientes com --delete apagarem os seus
@@ -19,5 +17,4 @@ else
   /usr/local/bin/sync.sh || true
 fi
 
-echo "Starting rsync server..."
 exec "$@"
