@@ -1,4 +1,4 @@
-name: "Build and Push GVM Feed Docker Image"
+name: "Build and Push OpenVAS Feed Server Docker Image"
 
 on:
   workflow_dispatch:  # Apenas acionamento manual

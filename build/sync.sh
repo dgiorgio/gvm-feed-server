@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Sincroniza os feeds da Greenbone em /data.
+# Sincroniza o OpenVAS Community Feed (servidor da Greenbone) em /data.
 #
 # Variáveis (opcionais):
 #   SERVERS        feeds a sincronizar, separados por espaço

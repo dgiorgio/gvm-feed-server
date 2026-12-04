@@ -1,7 +1,9 @@
 # gvm-feed-server
 [https://github.com/dgiorgio/gvm-feed-server](https://github.com/dgiorgio/gvm-feed-server)
 
-The `gvm-feed-server` is a Docker server that replicates the official Greenbone Vulnerability Manager (GVM) feeds to create a local mirror.
+The `gvm-feed-server` is a Docker server that replicates the official OpenVAS Community Feed, published by Greenbone, to create a local rsync mirror for OpenVAS Community Edition installations.
+
+> Greenbone renamed its free edition from Greenbone Community Edition (GVM) to OpenVAS Community Edition. This project keeps the `gvm-feed-server` name (repository, image and container) for compatibility.
 
 #### Run with docker compose
 ```console
