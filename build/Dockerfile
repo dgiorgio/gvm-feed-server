@@ -1,4 +1,4 @@
-FROM alpine:3.21.3
+FROM alpine:3.25.0
 
 RUN apk add --no-cache rsync tini
 COPY rsyncd.conf /etc/rsyncd.conf
