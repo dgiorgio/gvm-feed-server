@@ -1,26 +1,23 @@
 #!/usr/bin/env sh
 
-SERVERS="data-objects nvt-feed scap-data cert-data community-legacy community"
-CRON_FILE="/etc/cron.d/crontab"
-mkdir -p "/etc/cron.d"
+set -e
 
-# Create cron
-[ -z "${CRON}" ] && CRON="0 */1 * * *"
-touch "${CRON_FILE}"
-chmod 0644 "${CRON_FILE}"
-echo "${CRON} export SERVERS=\"${SERVERS}\"; /usr/local/bin/sync.sh >> /var/log/sync.log 2>&1" > "${CRON_FILE}"
+: "${CRON:=0 */1 * * *}"
 
-crontab "${CRON_FILE}"
-# Start cron
+# Cron: a saída vai para o stdout do container (docker logs)
+echo "${CRON} /usr/local/bin/sync.sh > /proc/1/fd/1 2>&1" | crontab -
 crond
 
-for i in ${SERVERS}; do
-  touch "/var/log/${i}.log"
-done
-
-tail -f /var/log/*.log &
 rm -f /var/run/rsyncd.pid
-# Start rsync
-SERVERS="${SERVERS}" /usr/local/bin/sync.sh
+
+# Com uma sincronização completa no volume, o servidor rsync sobe na hora e a
+# sincronização roda em segundo plano. Sem ela, sincroniza antes de servir:
+# servir feeds incompletos faz clientes com --delete apagarem os seus
+if [ -e /data/.synced ]; then
+  ( /usr/local/bin/sync.sh & )
+else
+  /usr/local/bin/sync.sh || true
+fi
+
 echo "Starting rsync server..."
 exec "$@"
