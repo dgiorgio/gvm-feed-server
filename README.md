@@ -5,6 +5,20 @@ The `gvm-feed-server` is a Docker server that replicates the official OpenVAS Co
 
 > Greenbone renamed its free edition from Greenbone Community Edition (GVM) to OpenVAS Community Edition. This project keeps the `gvm-feed-server` name (repository, image and container) for compatibility.
 
+#### Quick start
+```console
+$ docker run -d --name gvm-feed-server --restart always \
+    -p 873:873 -v gvm-feed-data:/data \
+    --log-opt max-size=10m --log-opt max-file=5 \
+    dgiorgio/gvm-feed-server:latest
+```
+Point your OpenVAS installation's feed sync to `rsync://<server>/` instead of the Greenbone feed server.
+
+#### Tags
+- `latest`: latest build.
+- `2.5`: latest build of version 2.5.
+- `2.5-YYYYMMDD`: build of a specific date (never changes).
+
 #### Run with docker compose
 ```console
 $ git clone https://github.com/dgiorgio/gvm-feed-server

@@ -20,3 +20,13 @@ jobs:
 
       - name: Build and push Docker image
         run: ./build.sh push
+
+      # Publica o README.md como Overview no Docker Hub (repositório = github.repository).
+      # Requer DOCKER_PASSWORD com escopo Read, Write, Delete.
+      - name: Update Docker Hub description
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKER_USER }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+          short-description: "Local rsync mirror of the OpenVAS Community Feed (Greenbone), formerly GVM feeds"
+          enable-url-completion: true
